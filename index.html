@@ -251,6 +251,70 @@
     .quote-frame::before { top: 0; left: 0; }
     .quote-frame::after { right: 0; bottom: 0; transform: rotate(180deg); }
 
+    .gift-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      color: var(--gold);
+      filter: drop-shadow(0 0 12px rgba(230,185,94,.4));
+    }
+    .gift-copy {
+      max-width: 500px;
+      margin: 12px auto 24px;
+      font-size: clamp(1rem, 3.5vw, 1.25rem);
+      line-height: 1.45;
+    }
+    .account-list {
+      display: grid;
+      gap: 10px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .account-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 14px 14px 18px;
+      text-align: left;
+      background: rgba(1, 9, 29, .58);
+      border: 1px solid rgba(230,185,94,.44);
+      border-radius: 16px;
+    }
+    .account-label {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--gold);
+      font-size: .7rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .account-value {
+      color: var(--gold-light);
+      font-size: clamp(1.25rem, 5vw, 1.65rem);
+      font-weight: 600;
+    }
+    .copy-btn {
+      min-width: 78px;
+      padding: 9px 12px;
+      color: var(--gold-light);
+      background: rgba(18, 60, 145, .36);
+      border: 1px solid rgba(230,185,94,.65);
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(230,185,94,.18); }
+    .copy-feedback {
+      min-height: 1.2em;
+      margin: 13px 0 0;
+      color: var(--gold-light);
+      font-size: .86rem;
+    }
+
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -429,6 +493,42 @@
       <span class="scroll-cue" aria-hidden="true">⌄</span>
     </section>
 
+    <section class="scene" id="regalo">
+      <div class="content glass">
+        <svg class="gift-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M8 27h48v29H8zM5 18h54v11H5zM32 18v38"/>
+          <path d="M31 18H19c-7 0-8-10-2-11 7-1 12 6 14 11Zm2 0h12c7 0 8-10 2-11-7-1-12 6-14 11Z"/>
+        </svg>
+        <p class="script invitation-title">Mi mejor regalo</p>
+        <div class="divider">♥</div>
+        <p class="gift-copy">Tu presencia es lo más importante. Si además deseás hacerme un regalo, podés hacerlo mediante estos datos:</p>
+        <div class="account-list">
+          <div class="account-row">
+            <div>
+              <span class="account-label">Banco</span>
+              <span class="account-value">PREX</span>
+            </div>
+          </div>
+          <div class="account-row">
+            <div>
+              <span class="account-label">Alias</span>
+              <span class="account-value">lia15</span>
+            </div>
+            <button class="copy-btn" type="button" data-copy="lia15" aria-label="Copiar alias lia15">Copiar</button>
+          </div>
+          <div class="account-row">
+            <div>
+              <span class="account-label">Cuenta</span>
+              <span class="account-value">1261700</span>
+            </div>
+            <button class="copy-btn" type="button" data-copy="1261700" aria-label="Copiar cuenta 1261700">Copiar</button>
+          </div>
+        </div>
+        <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+      </div>
+      <span class="scroll-cue" aria-hidden="true">⌄</span>
+    </section>
+
     <section class="scene" id="confirmar">
       <div class="content glass">
         <p class="eyebrow">La noche comienza en</p>
@@ -476,6 +576,31 @@
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    const copyFeedback = document.getElementById("copyFeedback");
+    document.querySelectorAll("[data-copy]").forEach(button => {
+      button.addEventListener("click", async () => {
+        const value = button.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(value);
+        } catch {
+          const helper = document.createElement("textarea");
+          helper.value = value;
+          helper.style.position = "fixed";
+          helper.style.opacity = "0";
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand("copy");
+          helper.remove();
+        }
+        copyFeedback.textContent = `Copiado: ${value}`;
+        button.textContent = "Copiado";
+        setTimeout(() => {
+          button.textContent = "Copiar";
+          copyFeedback.textContent = "";
+        }, 2200);
+      });
+    });
 
     const musicButton = document.getElementById("musicButton");
     let player;
