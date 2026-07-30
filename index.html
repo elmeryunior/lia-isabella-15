@@ -146,7 +146,12 @@
     }
     .open-btn:hover, .action:hover { transform: translateY(-2px); filter: brightness(1.08); }
 
-    .number-wrap { position: relative; display: inline-grid; place-items: center; }
+    .number-wrap {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      transform: translateY(clamp(-46px, -7vw, -24px));
+    }
     .number {
       font-size: clamp(10rem, 53vw, 24rem);
       line-height: .92;
@@ -159,6 +164,16 @@
       background-clip: text;
       -webkit-background-clip: text;
       filter: drop-shadow(0 0 10px rgba(255,195,72,.45));
+    }
+    .years {
+      position: absolute;
+      left: 25%;
+      bottom: clamp(-24px, -3vw, -12px);
+      margin: 0;
+      font-size: clamp(3.2rem, 14vw, 6rem);
+      line-height: .9;
+      transform: translateX(-50%);
+      z-index: 2;
     }
     .mini-crown {
       display: block;
@@ -450,7 +465,10 @@
           <path d="M25 116q125 28 250 0v18q-125 23-250 0Z" fill="none" stroke="url(#g-quince)" stroke-width="6"/>
           <g fill="#dcae4e" stroke="#fff0a9" stroke-width="2"><circle cx="17" cy="43" r="7"/><circle cx="93" cy="18" r="7"/><circle cx="150" cy="78" r="9"/><circle cx="207" cy="18" r="7"/><circle cx="283" cy="43" r="7"/></g>
         </svg>
-        <div class="number-wrap"><div class="number">15</div></div>
+        <div class="number-wrap">
+          <div class="number">15</div>
+          <h2 class="script years">años</h2>
+        </div>
         <div class="divider">♥</div>
       </div>
       <span class="scroll-cue" aria-hidden="true">⌄</span>
