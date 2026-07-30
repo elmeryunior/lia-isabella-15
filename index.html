@@ -161,7 +161,13 @@
       filter: drop-shadow(0 0 10px rgba(255,195,72,.45));
     }
     .years { font-size: clamp(3.2rem, 14vw, 6rem); line-height: .9; margin-top: 15px; }
-    .mini-crown { font-size: clamp(3rem, 12vw, 5rem); color: var(--gold); margin-bottom: 16px; }
+    .mini-crown {
+      width: clamp(210px, 58vw, 350px);
+      margin-bottom: clamp(-25px, -4vw, -14px);
+      color: var(--gold);
+      filter: drop-shadow(0 0 14px rgba(255,207,104,.78));
+      overflow: visible;
+    }
 
     .portrait-stage {
       display: grid;
@@ -438,7 +444,11 @@
 
     <section class="scene" id="quince">
       <div class="content">
-        <div class="mini-crown" aria-hidden="true">♛</div>
+        <svg class="mini-crown" viewBox="0 0 300 145" aria-hidden="true">
+          <path d="M27 111 17 45l52 41L93 20l57 61 57-61 24 66 52-41-10 66Z" fill="rgba(230,185,94,.13)" stroke="currentColor" stroke-width="6"/>
+          <path d="M25 116q125 28 250 0v18q-125 23-250 0Z" fill="rgba(230,185,94,.18)" stroke="currentColor" stroke-width="6"/>
+          <g fill="#fff0a9" stroke="currentColor" stroke-width="2"><circle cx="17" cy="43" r="7"/><circle cx="93" cy="18" r="7"/><circle cx="150" cy="78" r="9"/><circle cx="207" cy="18" r="7"/><circle cx="283" cy="43" r="7"/></g>
+        </svg>
         <div class="number-wrap"><div class="number">15</div></div>
         <h2 class="script years">años</h2>
         <div class="divider">♥</div>
@@ -499,7 +509,7 @@
           <path d="M8 27h48v29H8zM5 18h54v11H5zM32 18v38"/>
           <path d="M31 18H19c-7 0-8-10-2-11 7-1 12 6 14 11Zm2 0h12c7 0 8-10 2-11-7-1-12 6-14 11Z"/>
         </svg>
-        <p class="script invitation-title">Mi mejor regalo</p>
+        <p class="script invitation-title">Un detalle con cariño</p>
         <div class="divider">♥</div>
         <p class="gift-copy">Tu presencia es lo más importante. Si además deseás hacerme un regalo, podés hacerlo mediante estos datos:</p>
         <div class="account-list">
