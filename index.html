@@ -171,8 +171,17 @@
       width: min(100%, 920px);
     }
     .name-block { text-align: right; z-index: 2; }
-    .name-block .small { font-size: clamp(1.5rem, 5vw, 2.5rem); color: var(--gold-light); }
-    .name { font-size: clamp(3.2rem, 11vw, 7rem); line-height: .85; white-space: nowrap; }
+    .name-block .small {
+      margin-bottom: 20px;
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      color: var(--gold-light);
+    }
+    .name {
+      margin: 0;
+      font-size: clamp(3.2rem, 11vw, 7rem);
+      line-height: .85;
+      white-space: nowrap;
+    }
     .portrait {
       position: relative;
       height: min(72svh, 760px);
@@ -326,7 +335,7 @@
     @keyframes bounce { 50% { transform: translate(-50%, 8px); opacity: .55; } }
     @media (max-width: 620px) {
       .portrait-stage { grid-template-columns: 1fr; gap: 12px; }
-      .name-block { text-align: center; order: 2; margin-top: -70px; text-shadow: 0 3px 16px #000; }
+      .name-block { text-align: center; order: 2; margin-top: -42px; text-shadow: 0 3px 16px #000; }
       .name { white-space: normal; }
       .portrait { height: 61svh; min-height: 410px; width: min(84vw, 410px); margin: auto; }
       .details { grid-template-columns: 1fr; gap: 18px; }
@@ -381,7 +390,7 @@
           <div class="divider">♥</div>
         </div>
         <figure class="portrait">
-          <img src="assets/lia.png" alt="Lía Isabella con su vestido azul">
+          <img src="assets/lia.jpeg" alt="Lía Isabella con su vestido azul">
         </figure>
       </div>
       <span class="scroll-cue" aria-hidden="true">⌄</span>
